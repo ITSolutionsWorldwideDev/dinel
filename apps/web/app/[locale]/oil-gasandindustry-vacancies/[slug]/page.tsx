@@ -5,6 +5,9 @@ import DinelGroupBv from "@/components/ui/DinelGroupBv";
 // import JobDescription from "@/components/ui/JobDescription";
 import React from "react";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 const page = () => {
   return (
     <>

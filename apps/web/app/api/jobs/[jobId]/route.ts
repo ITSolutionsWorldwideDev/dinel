@@ -2,6 +2,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { pool } from "@acme/db";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 interface Props {
   params: Promise<{ jobId: string }>;
 }
@@ -31,7 +34,11 @@ export async function GET(
       );
     }
 
-    return NextResponse.json(result.rows[0]);
+    return NextResponse.json(result.rows[0], {
+      headers: {
+        "Cache-Control": "public, max-age=0, s-maxage=0, must-revalidate",
+      },
+    });
 
   } catch (error) {
     console.error("Single Job API error:", error);

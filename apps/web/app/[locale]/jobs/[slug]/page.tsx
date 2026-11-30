@@ -18,6 +18,9 @@ import {
   type TalentGenieJob,
 } from "@/lib/talentgenie/client";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 // Schema.org employment type mapper
 function mapEmploymentType(type: string): string {
   const normalized = type.toLowerCase();
@@ -205,11 +208,6 @@ function transformTalentGenieJob(
   };
 }
 
-// Pre-render static pages for build time
-export async function generateStaticParams() {
-  const dbJobs = await getDbPublishedJobs();
-  return dbJobs.map((j) => ({ slug: j.slug || String(j.id) }));
-}
 
 // Dynamic <title> / meta description per job
 export async function generateMetadata({

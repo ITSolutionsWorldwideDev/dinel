@@ -7,6 +7,9 @@ import JobCard from "@/components/ui/JobCard";
 import Link from "next/link";
 import UploadResumeCard from "@/components/layout/job-page/UploadResumeCard";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 interface Props {
   params: Promise<{ sectorSlug: string }>;
   searchParams: Promise<{

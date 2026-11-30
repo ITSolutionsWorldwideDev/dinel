@@ -8,6 +8,9 @@ import ApplyWithDinel from "@/components/layout/vacancies/ApplyWithDinel";
 import HowToApply from "@/components/layout/vacancies/HowToApply";
 import HeadingDescAnd2BtnsWithBg from "@/components/ui/HeadingDescAnd2BtnsWithBg";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 const page = () => {
   return (
     <div>

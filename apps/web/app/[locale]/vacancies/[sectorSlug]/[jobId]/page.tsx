@@ -3,6 +3,9 @@
 import AllVacanciesJobDetail from "@/components/layout/allvacancies/AllVacanciesJobDetail";
 import InfrastructureJobDetail from "@/components/layout/InfrastructureJobDetail";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 interface Props {
   params: Promise<{
     sectorSlug: string;

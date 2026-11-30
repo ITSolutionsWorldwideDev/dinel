@@ -7,6 +7,9 @@ import CareerIntro from "../../../components/careers/CareerIntro";
 import JobList from "../../../components/careers/JobList";
 import { getCanonicalUrl, getHreflangAlternates } from "@/lib/seo";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 interface PageProps {
   params: Promise<{ locale: string }>;
   searchParams?: Promise<{ category?: string }>;

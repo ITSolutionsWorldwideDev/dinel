@@ -2,6 +2,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { pool } from "@acme/db";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
@@ -65,11 +68,18 @@ export async function GET(req: NextRequest) {
       pool.query(locationsQuery, values),
     ]);
 
-    return NextResponse.json({
-      sectors: sectors.rows,
-      disciplines: disciplines.rows.filter((d) => d.discipline_id), // remove NULLs
-      locations: locations.rows.filter((l) => l.location), // remove NULLs
-    });
+    return NextResponse.json(
+      {
+        sectors: sectors.rows,
+        disciplines: disciplines.rows.filter((d) => d.discipline_id), // remove NULLs
+        locations: locations.rows.filter((l) => l.location), // remove NULLs
+      },
+      {
+        headers: {
+          "Cache-Control": "public, max-age=0, s-maxage=0, must-revalidate",
+        },
+      },
+    );
 
     // return NextResponse.json({
     //   sectors: sectors.rows,

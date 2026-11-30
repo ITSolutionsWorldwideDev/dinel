@@ -2,6 +2,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { pool } from "@acme/db";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
@@ -119,13 +122,20 @@ export async function GET(req: NextRequest) {
 
     const total = Number(countResult.rows[0].count);
 
-    return NextResponse.json({
-      items: jobsResult.rows,
-      total,
-      page,
-      limit,
-      totalPages: Math.ceil(total / limit),
-    });
+    return NextResponse.json(
+      {
+        items: jobsResult.rows,
+        total,
+        page,
+        limit,
+        totalPages: Math.ceil(total / limit),
+      },
+      {
+        headers: {
+          "Cache-Control": "public, max-age=0, s-maxage=0, must-revalidate",
+        },
+      },
+    );
   } catch (error) {
     console.error("Jobs API error:", error);
     return NextResponse.json(
