@@ -11,6 +11,9 @@ const logos = [
   { src: "/assets/logo/newways-logo.webp", alt: "New Ways" },
   { src: "/assets/logo/portugees_to_go.svg", alt: "Portugees To Go" },
   { src: "/assets/logo/SSL-Electrotechneik_temp.webp", alt: "SSL Electrotechniek" },
+  { src: "/assets/logo/Detacta_Logo.webp", alt: "Detacta" },
+  { src: "/assets/logo/HDP.png", alt: "HDP" },
+  { src: "/assets/logo/Hemmersbach_Logo.png", alt: "Hemmersbach" },
 ];
 
 export default async function ClientLogos() {
